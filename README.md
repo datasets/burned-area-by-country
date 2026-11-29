@@ -13,7 +13,7 @@ In 2025 Australia had the most burned area (50.6 million hectares, 15.2% of the 
 `data/burned-area-by-country.csv`: one row per country or territory and year, 228 countries and territories × 24 years (5,472 rows).
 
 - `country_code`: GADM v3.6 level-0 code, which is the ISO 3166-1 alpha-3 code except XAD (Akrotiri and Dhekelia), XKO (Kosovo) and XNC (Northern Cyprus).
-- `country`: name as GADM and GWIS give it. `continent`: GWIS's continent (Africa, Americas, Asia, Europe, Oceania); empty for Northern Cyprus, which GWIS counts in the world total but in no continent.
+- `country`: name preserved from GWIS's archived monthly download; names can differ from GWIS's country-list API. `continent`: GWIS's continent (Africa, Americas, Asia, Europe, Oceania); empty for Northern Cyprus, which GWIS counts in the world total but in no continent.
 - `year`: calendar year.
 - `burned_area_ha`: total burned area in the year, hectares.
 - `forest_ha`, `savannas_ha`, `shrublands_grasslands_ha`, `croplands_ha`, `other_ha`: burned area in each land cover class, hectares.
