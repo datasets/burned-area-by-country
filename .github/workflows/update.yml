@@ -1,0 +1,53 @@
+# Checks GWIS (EU JRC Global Wildfire Information System) for a newer MODIS
+# burned area download (GWIS adds each complete year, usually by late summer of
+# the following year, renaming the file to ..._2002_<last year>.zip), rebuilds
+# data/*.csv and commits only when the data changed. The build fails, and nothing
+# is committed, if the world and continent totals stop matching GWIS's own.
+# Runs monthly (6th, UTC). A new year also opens an issue: the README, PACK.md,
+# FACT.md and datapackage.json title, description, version and chart title name
+# the years and need a human pass.
+name: update
+on:
+  schedule:
+    - cron: "23 6 6 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Record the current last year
+        id: before
+        run: echo "last=$(node -p 'require("./archive/sources.json").last_year')" >> "$GITHUB_OUTPUT"
+      - name: Fetch GWIS files
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.before.outputs.last }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "GWIS data unchanged; nothing to commit"
+            exit 0
+          fi
+          after=$(node -p 'require("./archive/sources.json").last_year')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/ archive/
+          git commit -m "Update burned area data from GWIS (2002-$after)"
+          git push
+          if [ "$after" != "$BEFORE" ]; then
+            gh issue create --title "GWIS burned area now runs to $after" \
+              --body "The refresh job rebuilt data/ to $after. Update README.md (years, What stands out), PACK.md, FACT.md (rerun its command), archive/PROVENANCE.md and the datapackage.json title, description, version, source URL and chart title, then run the dataset check."
+          fi

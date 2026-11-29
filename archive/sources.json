@@ -1,0 +1,9 @@
+{
+  "zip": "MCD64A1_burned_area_full_dataset_2002_2025.zip",
+  "zip_url": "https://gwis.jrc.ec.europa.eu/downloads/country.profile/MCD64A1_burned_area_full_dataset_2002_2025.zip",
+  "zip_sha256": "279a356d9ef925de9d3225081012cbcc2d98e515988ead438b3294d5bdd6349f",
+  "first_year": 2002,
+  "last_year": 2025,
+  "api": "https://cprof.effis.emergency.copernicus.eu/api/v3",
+  "retrieved": "2026-11-29"
+}
