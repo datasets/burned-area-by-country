@@ -32,10 +32,10 @@ URLs:
 
 Notes:
 
-- The CSV's 228 `gid_0` codes are GADM v3.6 codes (ISO 3166-1 alpha-3 except XAD, XKO, XNC). GWIS's country list has 24 more entries (small territories such as ABW, MDV, KIR, FLK, GIB, MCO, VAT, and the Caspian Sea, XCA) with no level-1 regions and no rows in the download; GWIS's world total (WORLD) equals the sum of the 228, so it also excludes them.
-- Every continent total equals GWIS's to within floating-point error, except that GWIS puts Northern Cyprus (XNC, 2,061 ha over 2002-2025) in no continent; we leave its `continent` empty and count it only in World, as GWIS does.
+- The CSV's 228 `gid_0` codes are GADM v3.6 codes (ISO 3166-1 alpha-3 except XAD, XKO, XNC). GWIS's country list contains 251 entries: 24 have no rows in the monthly download, while Northern Cyprus (XNC) appears in the download but not in the country list.
+- The continent aggregates match GWIS's archived totals within floating-point error. Northern Cyprus (XNC) is absent from GWIS's country-to-continent list; its raw total is 7,706.247 ha over 2002-2025. We leave its `continent` empty and include it only in World, reproducing the archived GWIS aggregates.
 - The user guide (9.1.1) says the statistics use "MODIS Collection 6" MCD64A1; the GlobFire README says its 2026 release uses Collection 6.1. We cite the user guide and the zip's own description and do not assert a collection number for the burned area table.
-- Hectare values in the source carry three decimals; the build sums unrounded values and rounds the outputs to whole hectares (a MODIS pixel is about 21 ha).
+- Source hectare values are generally expressed to 0.001 ha, sometimes with floating-point serialization tails. The build sums them using JavaScript floating-point numbers and rounds outputs to whole hectares; values at half-hectare thresholds can differ by 1 ha from exact-decimal aggregation.
 
 ## Licence
 

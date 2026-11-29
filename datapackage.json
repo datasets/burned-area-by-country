@@ -1,7 +1,7 @@
 {
   "name": "burned-area-by-country",
   "title": "Burned area by country and year, 2002-2025 (satellite-detected, MODIS MCD64A1, via EU JRC GWIS)",
-  "description": "Area burned each year in every country and territory, and for the five continents and the world, 2002-2025, as detected by NASA's MODIS MCD64A1 satellite burned area product, in hectares, with a split by land cover class (forest, savannas, shrublands/grasslands, croplands, other). Aggregated by DataHub from the EU Joint Research Centre's Global Wildfire Information System (GWIS) Country Profile download of monthly burned area by GADM level-1 region. Counts all burned land the satellite detects, including agricultural and prescribed fires, and misses many small fires: it measures satellite-detected burned area, not wildfire damage.",
+  "description": "Area burned each year in 228 countries and territories covered by the GWIS download, and for the five continents and the world, 2002-2025, as detected by NASA's MODIS MCD64A1 satellite burned area product, in hectares, with a split by land cover class (forest, savannas, shrublands/grasslands, croplands, other). Aggregated by DataHub from the EU Joint Research Centre's Global Wildfire Information System (GWIS) Country Profile download of monthly burned area by GADM level-1 region. Counts all burned land the satellite detects, including agricultural and prescribed fires, and misses many small fires: it measures satellite-detected burned area, not wildfire damage.",
   "status": "monitored",
   "version": "2025.0.0",
   "licenses": [
@@ -56,7 +56,7 @@
           {
             "name": "country",
             "type": "string",
-            "description": "Country or territory name as GADM v3.6 and GWIS give it."
+            "description": "Country or territory name preserved from GWIS's archived monthly download; names can differ from GWIS's country-list API."
           },
           {
             "name": "continent",
