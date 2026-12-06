@@ -32,6 +32,7 @@ jobs:
         run: node scripts/fetch.mjs
       - name: Build CSVs
         run: node scripts/build.mjs
+      - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit if the data changed
         env:
           GH_TOKEN: ${{ github.token }}
