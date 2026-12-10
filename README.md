@@ -1,3 +1,7 @@
+Annual burned area in hectares by country and land cover, 2002–2025, from NASA MODIS via EU JRC GWIS. Includes agricultural and prescribed burns, misses many small fires, and measures burned area rather than wildfire damage.
+
+## Coverage and sources
+
 How much land burned each year in 228 countries and territories covered by the GWIS download, and in each continent and the world, from 2002 to 2025, as detected by NASA's MODIS satellite burned area product (MCD64A1). Area is in hectares (1 hectare = 0.01 km²), split into five land cover classes: forest, savannas, shrublands/grasslands, croplands and other. DataHub sums these tables from the monthly regional download published by the EU Joint Research Centre's Global Wildfire Information System (GWIS).
 
 This is satellite-detected burned area: every burn the satellite maps, including agricultural burning, prescribed burns and savanna fires, and not only wildfires. It is not a measure of wildfire damage, and it misses many small fires (see Caveats).
